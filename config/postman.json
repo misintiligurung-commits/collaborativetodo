@@ -1,0 +1,153 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Postman",
+    "version": "1.0.0",
+    "description": ""
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5004"
+    },
+    {
+      "url": ""
+    }
+  ],
+  "paths": {
+    "/api/tasks": {
+      "post": {
+        "summary": "Create Task",
+        "responses": {},
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "isCompleted": {
+                      "type": "boolean"
+                    },
+                    "dueDate": {
+                      "type": "string",
+                      "format": "date"
+                    }
+                  }
+                }
+              },
+              "example": [
+                {
+                  "title": "Organize a Football Tournament",
+                  "description": "Prepare teams and arrange the football ground",
+                  "isCompleted": false,
+                  "dueDate": "2026-12-22"
+                },
+                {
+                  "title": "Learn Guitar",
+                  "description": "Practice basic chords and play a favorite song",
+                  "isCompleted": true,
+                  "dueDate": "2026-12-08"
+                },
+                {
+                  "title": "Plan a Road Trip",
+                  "description": "Prepare a travel route and estimate expenses",
+                  "isCompleted": false,
+                  "dueDate": "2026-12-26"
+                },
+                {
+                  "title": "Create a Photography Portfolio",
+                  "description": "Collect and edit the best landscape photographs",
+                  "isCompleted": true,
+                  "dueDate": "2026-12-09"
+                },
+                {
+                  "title": "Launch a Podcast",
+                  "description": "Record the first episode about technology",
+                  "isCompleted": false,
+                  "dueDate": "2026-12-30"
+                },
+                {
+                  "title": "Donate Old Books",
+                  "description": "Donate unused books to a community library",
+                  "isCompleted": true,
+                  "dueDate": "2026-12-10"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Getalltask",
+        "responses": {}
+      }
+    },
+    "/api/tasks/6b1b9b9d3647bbd80686dd85": {
+      "get": {
+        "summary": "gettaskbyid",
+        "responses": {}
+      },
+      "put": {
+        "summary": "update task",
+        "responses": {},
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "isCompleted": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "example": {
+                "title": "Football Tournament",
+                "description": "arrange the football ground",
+                "isCompleted": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/": {
+      "get": {
+        "summary": "before delete task",
+        "responses": {}
+      }
+    },
+    "/api/tasks/6b1b9b9d3647bbd80686dd87": {
+      "delete": {
+        "summary": "delete task",
+        "responses": {},
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "after delete task",
+        "responses": {}
+      }
+    }
+  }
+}
